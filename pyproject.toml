@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "solana-chainkit"
-version = "0.1.0"
+version = "0.1.1"
 description = "Production-grade building blocks for USDC payments on Solana: exact amounts, safe transfers, deposit detection, RPC failover and verified Pyth prices."
 readme = "README.md"
 requires-python = ">=3.10"

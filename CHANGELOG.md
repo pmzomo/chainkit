@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The project follows [Semantic Versioning](https://semver.org/).
 
+## 0.1.1 (2026-12-01)
+
+- `rpc`: `transaction` now reads version 1 transactions (SIMD-0385) as well as legacy and version 0. Before, the
+  node refused every version 1 transaction with error -32015, so a payment sent in one could not be read. Found
+  by the weekly live test.
+
 ## 0.1.0 (2026-11-25)
 
 First public release, extracted from GT Pay.

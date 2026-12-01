@@ -12,5 +12,5 @@ Modules (import what you need; nothing here touches the network on import):
     chainkit.pyth          verified SOL/USD (or any Pyth feed) read directly from Solana
 """
 
-__version__ = '0.1.0'
+__version__ = '0.1.1'
 __all__ = ['__version__']

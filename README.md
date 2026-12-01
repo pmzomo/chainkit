@@ -169,7 +169,7 @@ The full system specification, with diagrams of every flow, is in
 
 ## Status
 
-Version 0.1.0, beta. The API may still change before 1.0; changes are listed in [CHANGELOG.md](https://github.com/pmzomo/chainkit/blob/main/CHANGELOG.md).
+Version 0.1.1, beta. The API may still change before 1.0; changes are listed in [CHANGELOG.md](https://github.com/pmzomo/chainkit/blob/main/CHANGELOG.md).
 Security issues: see [SECURITY.md](https://github.com/pmzomo/chainkit/blob/main/SECURITY.md).
 
 ## License

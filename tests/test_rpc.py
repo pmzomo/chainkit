@@ -110,7 +110,8 @@ def test_typed_helpers():
     assert methods == ['getLatestBlockhash', 'getBlockHeight', 'getSignatureStatuses', 'getTransaction',
                        'getAccountInfo', 'getTokenAccountBalance', 'getBalance', 'getMinimumBalanceForRentExemption',
                        'requestAirdrop']
-    assert session.calls[3][1]['params'][1]['maxSupportedTransactionVersion'] == 0
+    version = session.calls[3][1]['params'][1]['maxSupportedTransactionVersion']
+    assert type(version) is int and version == 1  # nodes reject the string '1'
 
 
 def test_token_balance_of_missing_account_is_zero_but_other_errors_raise():

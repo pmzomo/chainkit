@@ -86,7 +86,9 @@ class SolanaRpc:
         return cast(list[Json | None], value)
 
     def transaction(self, signature: str, commitment: str = 'finalized') -> Json | None:
-        options = {'encoding': 'jsonParsed', 'commitment': commitment, 'maxSupportedTransactionVersion': 0}
+        """A legacy, version 0 or version 1 transaction, or None if the node does not have it."""
+        # The version is a ceiling, not a filter: with 0, nodes refuse version 1 transactions (error -32015).
+        options = {'encoding': 'jsonParsed', 'commitment': commitment, 'maxSupportedTransactionVersion': 1}
         return cast(Json | None, self.call('getTransaction', [signature, options]))
 
     def signatures_for_address(self, address: str, until: str | None = None, limit: int = 100,

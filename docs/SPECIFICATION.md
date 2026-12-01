@@ -2,7 +2,7 @@
 title: chainkit System Specification
 subtitle: Production-grade building blocks for USDC payments on Solana, in Python: design, interfaces, algorithms and guarantees
 eyebrow: chainkit · open source · Apache-2.0
-version: 0.1.0
+version: 0.1.1
 date: 25 November 2026
 owner: Peter Nzomo, Global TalentBridge AI LLC
 package: solana-chainkit (PyPI), import chainkit
@@ -104,7 +104,7 @@ Modules import nothing at load time from the network. `pyth` depends on a struct
 | `ATA_PROGRAM`, `SYSTEM_PROGRAM`, `COMPUTE_BUDGET_PROGRAM`, `MEMO_PROGRAM` | Canonical program ids |
 | `CLUSTERS` | mainnet-beta and devnet: genesis hash and Circle USDC mint |
 | `USDC_DECIMALS`, `ATOMIC_PER_USDC` | 6 and 1,000,000 |
-| `MAX_TRANSACTION_BYTES` | 1,232 (Solana packet limit) |
+| `MAX_TRANSACTION_BYTES` | 1,232 (the limit for the legacy transactions chainkit builds) |
 | `TOKEN_ACCOUNT_SIZE` | 165 bytes (rent is charged on this size) |
 | `U64_MAX` | 2^64 - 1, the largest SPL token amount |
 | `usdc_mint(cluster)`, `genesis_hash(cluster)` | Look-ups; `ValueError` for an unknown cluster |
@@ -243,7 +243,7 @@ flowchart TB
 
 Typed helpers: `genesis_hash`, `latest_blockhash` (returns blockhash and `lastValidBlockHeight`), `block_height`,
 `send_transaction` (preflight on, node-side retries off so the caller owns retry decisions), `signature_statuses`,
-`transaction` (`jsonParsed`, version 0 supported), `signatures_for_address`, `all_signatures_since` (follows every
+`transaction` (`jsonParsed`; legacy, version 0 and version 1), `signatures_for_address`, `all_signatures_since` (follows every
 page; raises rather than returning a partial list), `account_info`, `token_balance` (0 for an account that does not exist
 yet), `sol_balance`, `minimum_balance_for_rent_exemption`, `request_airdrop`. `verify_client()` returns a client pinned to
 the last endpoint, for confirming critical facts with an independent provider.

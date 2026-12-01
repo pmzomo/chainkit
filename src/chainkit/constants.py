@@ -13,7 +13,7 @@ MEMO_PROGRAM = 'MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr'
 
 USDC_DECIMALS = 6
 ATOMIC_PER_USDC = 10 ** USDC_DECIMALS
-MAX_TRANSACTION_BYTES = 1232          # Solana packet limit for a serialized transaction
+MAX_TRANSACTION_BYTES = 1232          # limit for a serialized legacy transaction, the kind chainkit builds
 TOKEN_ACCOUNT_SIZE = 165              # bytes in an SPL token account (rent is charged on this size)
 U64_MAX = 2 ** 64 - 1
 

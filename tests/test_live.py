@@ -16,6 +16,7 @@ from chainkit.constants import (
     genesis_hash,
     usdc_mint,
 )
+from chainkit.parse import usdc_delta
 from chainkit.rpc import SolanaRpc
 
 pytestmark = [pytest.mark.live,
@@ -69,16 +70,33 @@ def test_every_program_id_is_a_real_executable_program(program):
     assert account is not None and account['executable'] is True
 
 
-def test_v0_transactions_index_balances_into_the_full_account_list():
-    """parse.usdc_delta relies on jsonParsed accountKeys including lookup-table addresses for v0 transactions."""
+@pytest.mark.parametrize('version', [0, 1])
+def test_versioned_transactions_index_balances_into_the_full_account_list(version):
+    """parse.usdc_delta needs jsonParsed accountKeys to hold every account: lookup-table addresses in version 0,
+    and the inline accounts of version 1."""
     rpc = SolanaRpc([RPC['mainnet-beta']])
     mint = usdc_mint('mainnet-beta')
     for item in rpc.signatures_for_address(mint, limit=40):
         tx = rpc.transaction(item['signature'], commitment='confirmed')
-        if not tx or tx.get('version') != 0:
+        if not tx or tx.get('version') != version:
             continue
         keys = tx['transaction']['message']['accountKeys']
         rows = (tx['meta'].get('preTokenBalances') or []) + (tx['meta'].get('postTokenBalances') or [])
+        assert len(keys) == len(tx['meta']['preBalances']) == len(tx['meta']['postBalances'])
         assert all(row['accountIndex'] < len(keys) for row in rows)
         return
-    pytest.skip('no v0 transaction in the sample')
+    pytest.skip(f'no version {version} transaction in the sample')
+
+
+def test_usdc_moved_by_a_version_1_transaction_is_read():
+    """A deposit can arrive in any transaction version, so a real version 1 USDC movement must be seen."""
+    rpc = SolanaRpc([RPC['mainnet-beta']])
+    mint = usdc_mint('mainnet-beta')
+    for item in rpc.signatures_for_address(mint, limit=40):
+        tx = rpc.transaction(item['signature'], commitment='confirmed')
+        if not tx or tx.get('version') != 1:
+            continue
+        keys = [key['pubkey'] for key in tx['transaction']['message']['accountKeys']]
+        if any(usdc_delta(tx, key, mint) for key in keys):
+            return
+    pytest.skip('no version 1 USDC movement in the sample')
